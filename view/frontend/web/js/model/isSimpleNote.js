@@ -1,24 +1,31 @@
 define(
     [
-        'jquery',
-        'mage/validation',
         'mage/translate',
         'Magento_Ui/js/model/messageList'
     ],
-    function ($, validation, $t, messageList) {
+    function ($t, messageList) {
         'use strict';
 
+        var simpleNoteValue = '';
+        var validationMessage = $t('Please add your order notes.');
+
         return {
+            setValue: function (value) {
+                simpleNoteValue = (
+                    value === null || value === undefined
+                ) ? '' : String(value);
+            },
+
             validate: function () {
-                var simpleNoteValidationResult = false;
-                var simplenote = $('#order-simple-note').val();
-                console.log(simplenote);
-                if(simplenote == '' || simplenote == null){ //should use Regular expression in real store.
-                    messageList.addErrorMessage({ message: $t('Please add your order notes.') });
-                } else {
-                	simpleNoteValidationResult = true;
+                if (simpleNoteValue.trim() === '') {
+                    messageList.addErrorMessage({
+                        message: validationMessage
+                    });
+
+                    return false;
                 }
-                return simpleNoteValidationResult;
+
+                return true;
             }
         };
     }

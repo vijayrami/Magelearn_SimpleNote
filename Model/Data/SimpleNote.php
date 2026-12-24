@@ -1,25 +1,30 @@
 <?php
+
+declare(strict_types=1);
+
 namespace Magelearn\SimpleNote\Model\Data;
+
 use Magelearn\SimpleNote\Api\Data\SimpleNoteInterface;
-use Magelearn\SimpleNote\Setup\SchemaInformation;
 use Magento\Framework\Api\AbstractSimpleObject;
-/**
- * Class SimpleNote
- */
+
 class SimpleNote extends AbstractSimpleObject implements SimpleNoteInterface
 {
-    /**
-     * @inheritdoc
-     */
-    public function getSimpleNote()
+    public function getSimpleNote(): ?string
     {
-        return $this->_get(SchemaInformation::ATTRIBUTE_SIMPLE_NOTE);
+        $simpleNote = $this->_get(
+            SimpleNoteInterface::ATTRIBUTE_SIMPLE_NOTE
+        );
+
+        return $simpleNote !== null ? (string) $simpleNote : null;
     }
-    /**
-     * @inheritdoc
-     */
-    public function setSimpleNote($simpleNote)
+
+    public function setSimpleNote(?string $simpleNote): self
     {
-        return $this->setData(SchemaInformation::ATTRIBUTE_SIMPLE_NOTE, $simpleNote);
+        $this->setData(
+            SimpleNoteInterface::ATTRIBUTE_SIMPLE_NOTE,
+            $simpleNote
+        );
+
+        return $this;
     }
 }

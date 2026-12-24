@@ -54,7 +54,7 @@
                 <span><?= $block->escapeHtml(__('Simple Note')) ?></span>
             </strong>
             <div class="box-content">
-                <?= $_order->getData('simple_note') ?>
+                <?= $block->escapeHtml($_order->getData('simple_note')) ?>
             </div>
         </div>
     </div>

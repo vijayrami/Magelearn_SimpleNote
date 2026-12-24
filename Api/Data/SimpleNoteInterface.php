@@ -1,22 +1,29 @@
 <?php
+
+declare(strict_types=1);
+
 namespace Magelearn\SimpleNote\Api\Data;
+
 /**
- * Interface SimpleNoteInterface
+ * Interface for checkout simple note data.
+ *
+ * @api
  */
 interface SimpleNoteInterface
 {
+    public const ATTRIBUTE_SIMPLE_NOTE = 'simple_note';
     /**
-     * Get Simple Note
+     * Get simple note.
      *
-     * @return string
+     * @return string|null
      */
-    public function getSimpleNote();
+    public function getSimpleNote(): ?string;
+
     /**
-     * Set Simple Note
+     * Set simple note.
      *
-     * @param string $simpleNote
-     *
-     * @return void
+     * @param string|null $simpleNote
+     * @return $this
      */
-    public function setSimpleNote($simpleNote);
+    public function setSimpleNote(?string $simpleNote): self;
 }

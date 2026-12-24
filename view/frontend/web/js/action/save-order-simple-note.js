@@ -7,47 +7,43 @@ define(
         'mage/url'
     ],
     function ($, quote, urlBuilder, errorProcessor, urlFormatter) {
-    'use strict';
-    return {
-        /**
-         * Save SimpleNote ibn the quote
-         *
-         * @param simpleNote
-         */
-        save: function (simpleNote) {
-            if (simpleNote) {
+        'use strict';
+
+        return {
+            /**
+             * Save the simple note to the quote.
+             *
+             * @param {String} simpleNote
+             * @returns {Object}
+             */
+            save: function (simpleNote) {
                 var quoteId = quote.getQuoteId();
-                var url;
-                url = urlBuilder.createUrl('/carts/mine/set-simple-note', {});
+                var url = urlBuilder.createUrl(
+                    '/carts/mine/set-simple-note',
+                    {}
+                );
+
                 var payload = {
                     cartId: quoteId,
                     simpleNote: {
-                        simpleNote: simpleNote
+                        simpleNote: simpleNote == null ? '' : String(simpleNote)
                     }
                 };
-                if (!payload.simpleNote.simpleNote) {
-                    return true;
-                }
-                var result = true;
-                $.ajax({
+
+                var request = $.ajax({
                     url: urlFormatter.build(url),
                     data: JSON.stringify(payload),
                     global: false,
                     contentType: 'application/json',
-                    type: 'PUT',
-                    async: false
-                }).done(
-                    function (response) {
-                        result = true;
-                    }
-                ).fail(
-                    function (response) {
-                        result = false;
-                        errorProcessor.process(response);
-                    }
-                );
-                return result;
+                    type: 'PUT'
+                });
+
+                request.fail(function (response) {
+                    errorProcessor.process(response);
+                });
+
+                return request;
             }
-        }
-    };
-});
+        };
+    }
+);

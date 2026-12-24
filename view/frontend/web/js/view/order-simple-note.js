@@ -1,24 +1,32 @@
 define(
     [
-        'jquery',
-        'ko',
         'uiComponent',
         'Magelearn_SimpleNote/js/action/save-order-simple-note',
-        'Magento_Checkout/js/model/quote'
+        'Magelearn_SimpleNote/js/model/isSimpleNote'
     ],
-    function ($, ko, Component, saveOrderSimpleNote, quote) {
+    function (Component, saveOrderSimpleNote, simpleNoteValidation) {
         'use strict';
+
         return Component.extend({
             defaults: {
                 template: 'Magelearn_SimpleNote/order_simple_note',
                 simpleNote: ''
             },
+
             initObservable: function () {
-                return this._super().observe(['simpleNote'])
+                this._super().observe(['simpleNote']);
+
+                simpleNoteValidation.setValue(this.simpleNote());
+
+                this.simpleNote.subscribe(function (value) {
+                    simpleNoteValidation.setValue(value);
+                });
+
+                return this;
             },
+
             saveSimpleNote: function () {
-                var simpleNote = this.simpleNote();
-                saveOrderSimpleNote.save(simpleNote);
+                return saveOrderSimpleNote.save(this.simpleNote());
             }
         });
     }

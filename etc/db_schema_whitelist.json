@@ -1,0 +1,17 @@
+{
+    "quote": {
+        "column": {
+            "simple_note": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "simple_note": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "simple_note": true
+        }
+    }
+}

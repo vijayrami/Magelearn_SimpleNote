@@ -1,20 +1,27 @@
 <?php
+
+declare(strict_types=1);
+
 namespace Magelearn\SimpleNote\Api;
+
+use Magelearn\SimpleNote\Api\Data\SimpleNoteInterface;
+
 /**
- * Interface for saving the checkout note to the quote for orders
+ * Interface for saving checkout notes to the quote.
  *
  * @api
  */
 interface SimpleNoteManagementInterface
 {
     /**
-     * @param int $cartId
-     * @param \Magelearn\SimpleNote\Api\Data\SimpleNoteInterface $simpleNote
+     * Save simple note to the active cart.
      *
+     * @param int $cartId
+     * @param SimpleNoteInterface $simpleNote
      * @return string
      */
     public function saveSimpleNote(
-        $cartId,
-        \Magelearn\SimpleNote\Api\Data\SimpleNoteInterface $simpleNote
-    );
+        int $cartId,
+        SimpleNoteInterface $simpleNote
+    ): string;
 }

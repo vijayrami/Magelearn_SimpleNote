@@ -6,7 +6,14 @@ define(
     ],
     function (Component, additionalValidators, simpleNoteValidation) {
         'use strict';
-        additionalValidators.registerValidator(simpleNoteValidation);
+
+        var validatorRegistered = false;
+
+        if (!validatorRegistered) {
+            additionalValidators.registerValidator(simpleNoteValidation);
+            validatorRegistered = true;
+        }
+
         return Component.extend({});
     }
 );

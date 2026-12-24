@@ -1,47 +1,33 @@
 <?php
+
+declare(strict_types=1);
+
 namespace Magelearn\SimpleNote\Block\Adminhtml\Order\View;
 
-class View extends \Magento\Backend\Block\Template
+use Magento\Backend\Block\Template;
+use Magento\Backend\Block\Template\Context;
+use Magento\Framework\Registry;
+use Magento\Sales\Model\Order;
+
+class View extends Template
 {
-    /**
-     * View constructor.
-     * @param \Magento\Backend\Block\Template\Context $context
-     * @param \Magento\Framework\Registry $registry
-     * @param array $data
-     */
     public function __construct(
-        \Magento\Backend\Block\Template\Context $context,
-        \Magento\Framework\Registry $registry,
+        Context $context,
+        private readonly Registry $coreRegistry,
         array $data = []
     ) {
-        $this->_coreRegistry = $registry;
         parent::__construct($context, $data);
     }
 
-    /**
-     * Retrieve order model instance
-     *
-     * @return \Magento\Sales\Model\Order
-     */
-    public function getOrder()
+    public function getOrder(): ?Order
     {
-        return $this->_coreRegistry->registry('current_order');
+        return $this->coreRegistry->registry('current_order');
     }
 
-    /**
-     * Retrieve order model instance
-     *
-     * @return \Magento\Sales\Model\Order
-     */
-    public function getOrderId()
+    public function getSimpleNote(): ?string
     {
-        return $this->getOrder()->getEntityId();
+        $simpleNote = $this->getOrder()?->getData('simple_note');
+
+        return $simpleNote !== null ? (string) $simpleNote : null;
     }
-   public function getSimpleNote()
-   {
-       if ($this->getOrder()->getData('simple_note')) {
-            return $this->getOrder()->getData('simple_note');
-        }
-        return null;
-   }
 }

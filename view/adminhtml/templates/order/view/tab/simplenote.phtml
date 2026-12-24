@@ -18,12 +18,12 @@
        <tr>
            <th><?php /* @escapeNotVerified */
                echo __('Order ID:') ?></th>
-           <td><?php echo $block->getOrderIncrementId(); ?></td>
+           <td><?= $block->escapeHtml($block->getOrderIncrementId()) ?></td>
        </tr>
        <tr>
            <th><?php /* @escapeNotVerified */
                echo __('Order Simple Note:') ?></th>
-           <td><?php echo $block->getSimpleNote(); ?></td>
+           <td><?= $block->escapeHtml($block->getSimpleNote()) ?></td>
        </tr>
        </tbody>
    </table>

@@ -1,133 +1,91 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Magelearn\SimpleNote\Block\Adminhtml\Order\View\Tab;
 
-class SimpleNote extends \Magento\Backend\Block\Template implements \Magento\Backend\Block\Widget\Tab\TabInterface
+use Magento\Backend\Block\Template;
+use Magento\Backend\Block\Template\Context;
+use Magento\Backend\Block\Widget\Tab\TabInterface;
+use Magento\Framework\Phrase;
+use Magento\Framework\Registry;
+use Magento\Sales\Model\Order;
+
+class SimpleNote extends Template implements TabInterface
 {
-   protected $_template = 'order/view/tab/simplenote.phtml';
-   /**
-    * @var \Magento\Framework\Registry
-    */
-   private $_coreRegistry;
+    protected $_template = 'order/view/tab/simplenote.phtml';
 
-   /**
-    * View constructor.
-    * @param \Magento\Backend\Block\Template\Context $context
-    * @param \Magento\Framework\Registry $registry
-    * @param array $data
-    */
-   public function __construct(
-       \Magento\Backend\Block\Template\Context $context,
-       \Magento\Framework\Registry $registry,
-       array $data = []
-   ) {
-       $this->_coreRegistry = $registry;
-       parent::__construct($context, $data);
-   }
-
-   /**
-    * Retrieve order model instance
-    * 
-    * @return \Magento\Sales\Model\Order
-    */
-   public function getOrder()
-   {
-       return $this->_coreRegistry->registry('current_order');
-   }
-   /**
-    * Retrieve order model instance
-    *
-    * @return int
-    *Get current id order
-    */
-   public function getOrderId()
-   {
-       return $this->getOrder()->getEntityId();
-   }
-
-   /**
-    * Retrieve order increment id
-    *
-    * @return string
-    */
-   public function getOrderIncrementId()
-   {
-       return $this->getOrder()->getIncrementId();
-   }
-   public function getSimpleNote()
-   {
-       if ($this->getOrder()->getData('simple_note')) {
-            return $this->getOrder()->getData('simple_note');
-        }
-        return null;
-   }
-   /**
-    * {@inheritdoc}
-    */
-   public function getTabLabel()
-   {
-       return __('Simple Note');
-   }
-
-   /**
-    * {@inheritdoc}
-    */
-   public function getTabTitle()
-   {
-       return __('Simple Note');
-   }
-
-   /**
-    * {@inheritdoc}
-    */
-   public function canShowTab()
-   {
-       return true;
-   }
-
-   /**
-    * {@inheritdoc}
-    */
-   public function isHidden()
-   {
-       return false;
-   }
-   /**
-     * Get Tab Class
-     *
-     * @return string
-     */
-    public function getTabClass()
-    {
-        return 'ajax only'; //load using ajax
+    public function __construct(
+        Context $context,
+        private readonly Registry $coreRegistry,
+        array $data = []
+    ) {
+        parent::__construct($context, $data);
     }
 
-    /**
-     * Get Class
-     *
-     * @return string
-     */
-    public function getClass()
+    public function getOrder(): ?Order
+    {
+        return $this->coreRegistry->registry('current_order');
+    }
+
+    public function getOrderId(): ?int
+    {
+        $order = $this->getOrder();
+
+        return $order !== null ? (int) $order->getId() : null;
+    }
+
+    public function getOrderIncrementId(): ?string
+    {
+        $order = $this->getOrder();
+
+        return $order !== null ? $order->getIncrementId() : null;
+    }
+
+    public function getSimpleNote(): ?string
+    {
+        return $this->getOrder()?->getData('simple_note');
+    }
+
+    public function getTabLabel(): Phrase
+    {
+        return __('Simple Note');
+    }
+
+    public function getTabTitle(): Phrase
+    {
+        return __('Simple Note');
+    }
+
+    public function canShowTab(): bool
+    {
+        return true;
+    }
+
+    public function isHidden(): bool
+    {
+        return false;
+    }
+
+    public function getTabClass(): string
+    {
+        return 'ajax only';
+    }
+
+    public function getClass(): string
     {
         return $this->getTabClass();
     }
-	/**
-     * Get Tab Url
-     *
-     * @return string
-     */
-    public function getTabUrl()
+
+    public function getTabUrl(): string
     {
-        
-        // tab url
-        return $this->getUrl('simplenotetab/*/simplenotetab', ['_current' => true]);
+        return $this->getUrl(
+            'simplenotetab/*/simplenotetab',
+            ['_current' => true]
+        );
     }
-	/**
-     * Tab should be loaded trough Ajax call
-     *
-     * @return bool
-     */
-    public function isAjaxLoaded()
+
+    public function isAjaxLoaded(): bool
     {
         return true;
     }
