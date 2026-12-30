@@ -12,16 +12,14 @@ Display Customer's previous orders in new tab in Sales order view page in admin.
 - Modify sales order view page info at front end.
 - Display customer's previous orders in new tab in Sales order view page at admin.
 
-[![Checkout.png](https://i.postimg.cc/tRfJ5C8R/Checkout.png)](https://postimg.cc/Lhtm4RHG)
+[![Checkout Page](./assets/Checkout.png)](./assets/Checkout.png)
 
-[![Screenshot-from-2021-07-05-20-22-48.png](https://i.postimg.cc/y8KZm8Sg/Screenshot-from-2021-07-05-20-22-48.png)](https://postimg.cc/PP6JhhyT)
+[![frontend Page](./assets/frontend.png)](./assets/frontend.png)
 
-[![Screenshot-from-2021-07-05-20-29-39.png](https://i.postimg.cc/8P9yNW98/Screenshot-from-2021-07-05-20-29-39.png)](https://postimg.cc/8jddbFTw)
+[![Admin1 Page](./assets/Admin1.png)](./assets/Admin1.png)
 
-[![000000003-Orders-Operations-Sales-Magento-Admin.png](https://i.postimg.cc/7h0Tj7Xm/000000003-Orders-Operations-Sales-Magento-Admin.png)](https://postimg.cc/5Q90CXhC)
+[![Admin2 Page](./assets/Admin2.png)](./assets/Admin2.png)
 
-[![000000003-Orders-Operations-Sales-Magento-Admin-1.png](https://i.postimg.cc/qqxv8G1V/000000003-Orders-Operations-Sales-Magento-Admin-1.png)](https://postimg.cc/MfXww1kd)
+[![Admin3 Page](./assets/Admin3.png)](./assets/Admin3.png)
 
-[![000000004-Orders-Operations-Sales-Magento-Admin.png](https://i.postimg.cc/W4qp9V57/000000004-Orders-Operations-Sales-Magento-Admin.png)](https://postimg.cc/nsZtzybs)
-
-[![Order-000000006.png](https://i.postimg.cc/PrXLJRGY/Order-000000006.png)](https://postimg.cc/pySV1kLL)
+[![Admin4 Page](./assets/Admin4.png)](./assets/Admin4.png)
